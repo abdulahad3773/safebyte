@@ -36,6 +36,50 @@ if (passwordInput && checkPasswordButton) {
   });
 }
 
+// Contact form validation
+const feedbackForm = document.getElementById("feedbackForm");
+
+if (feedbackForm) {
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const topicInput = document.getElementById("topic");
+  const messageInput = document.getElementById("message");
+  const consentInput = document.getElementById("consent");
+  const feedbackStatus = document.getElementById("feedbackStatus");
+
+  feedbackForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let invalidInput = null;
+    let errorMessage = "";
+
+    if (!nameInput.value.trim()) {
+      invalidInput = nameInput;
+      errorMessage = "Please enter your name.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+      invalidInput = emailInput;
+      errorMessage = "Please enter a valid email address.";
+    } else if (!topicInput.value) {
+      invalidInput = topicInput;
+      errorMessage = "Please choose a topic.";
+    } else if (messageInput.value.trim().length < 10) {
+      invalidInput = messageInput;
+      errorMessage = "Please enter a message of at least 10 characters.";
+    } else if (!consentInput.checked) {
+      invalidInput = consentInput;
+      errorMessage = "Please confirm that you understand how this feedback will be used.";
+    }
+
+    if (invalidInput) {
+      feedbackStatus.textContent = errorMessage;
+      invalidInput.focus();
+      return;
+    }
+
+    feedbackStatus.textContent = "Feedback is valid. Thank you for your message.";
+    feedbackForm.reset();
+  });
+}
 
 // Quiz
 const quizMessage = document.getElementById("quizMessage");

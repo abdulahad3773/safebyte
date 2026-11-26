@@ -46,12 +46,17 @@ main {
 }
 
 .hero, .spotlight {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 40px;
   padding: 56px 0;
   border-bottom: 1px solid var(--border);
+}
+
+.hero-text, .content-img--hero, .content-img--spotlight, .spotlight-content {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .highlight{
@@ -83,7 +88,7 @@ main {
 }
 
 .spotlight {
-  grid-template-columns: 1fr 1fr;
+  flex-direction: row;
 }
 
 .stats-section {
@@ -105,9 +110,14 @@ main {
 }
 
 .grid-3, .steps-grid, .stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 24px;
+}
+
+.grid-3 > *, .steps-grid > *, .stats-grid > * {
+  flex: 1 1 calc((100% - 48px) / 3);
+  min-width: 0;
 }
 
 .step-card, .stat-card {
@@ -126,6 +136,10 @@ main {
   gap: 0;
   border: 1px solid var(--border);
   background: var(--white);
+}
+
+.stats-grid > * {
+  flex-basis: 0;
 }
 
 .stat-card {
@@ -203,24 +217,33 @@ main {
 }
 
 .footer-grid {
-  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 32px;
+}
+
+.footer-grid > .footer-col {
+  flex-basis: calc((100% - 96px) / 4);
 }
 
 @media (max-width: 900px) {
-  .grid-3, .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .grid-3 > *, .steps-grid > * {
+    flex-basis: calc((100% - 24px) / 2);
   }
 
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .footer-grid > .footer-col {
+    flex-basis: calc((100% - 32px) / 2);
   }
 }
 
 @media (max-width: 700px) {
   .hero, .spotlight {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 24px;
     padding: 40px 0;
+  }
+
+  .hero-text, .content-img--hero, .content-img--spotlight, .spotlight-content {
+    width: 100%;
+    flex-basis: auto;
   }
 
   .content-img--hero {
@@ -228,7 +251,11 @@ main {
   }
 
   .stats-grid {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .stats-grid > * {
+    flex-basis: auto;
   }
 
   .stat-card {
@@ -242,8 +269,8 @@ main {
 }
 
 @media (max-width: 520px) {
-  .grid-3, .steps-grid {
-    grid-template-columns: 1fr;
+  .grid-3 > *, .steps-grid > * {
+    flex-basis: 100%;
   }
 
   .editorial-card-body {

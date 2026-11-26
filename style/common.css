@@ -233,7 +233,7 @@ a:hover {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.editorial-card:hover, .editorial-card:focus-within {
+.editorial-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
   box-shadow: 0 8px 20px rgba(18, 18, 18, 0.12);
@@ -262,12 +262,16 @@ a:hover {
 }
 
 .footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 32px;
   max-width: 1160px;
   margin: 0 auto;
   padding: 40px 24px 24px;
+}
+
+.footer-col {
+  flex: 1 1 180px;
 }
 
 .footer-col h4 {
@@ -316,7 +320,11 @@ a:hover {
   }
 
   .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 32px;
+  }
+
+  .footer-grid > .footer-col {
+    flex-basis: calc((100% - 32px) / 2);
   }
 }
 
@@ -362,6 +370,6 @@ a:hover {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 }
